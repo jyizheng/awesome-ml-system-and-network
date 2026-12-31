@@ -16,6 +16,7 @@ A curated list of papers, libraries, frameworks, and tools for ML systems, GPU n
 - [Open-Source Communication Libraries](#open-source-communication-libraries)
 - [Open-Source Frameworks & Post-Training Systems](#open-source-frameworks--post-training-systems)
 - [Benchmarking & Simulation Tools](#benchmarking--simulation-tools)
+- [Handbooks & Guides](#handbooks--guides)
 
 ## Papers & Technical Reports
 
@@ -71,3 +72,7 @@ A curated list of papers, libraries, frameworks, and tools for ML systems, GPU n
 
 - **[nccl-tests](https://github.com/NVIDIA/nccl-tests)** — Official NVIDIA test and microbenchmark suite for validating correctness and measuring bandwidth/latency of NCCL collective operations.
 - **[ASTRA-sim](https://github.com/astra-sim/astra-sim)** — Open-source end-to-end distributed ML system simulator (ASTRA-sim 2.0) supporting plug-and-play network, compute, and memory backends with MLCommons Chakra execution traces.
+
+## Handbooks & Guides
+
+- **[pretraining-handbook](https://github.com/hmason/pretraining-handbook)** — Hilary Mason (`hmason`). *Training an LLM from scratch: a pre-training handbook* covering chapters 0–27, executable labs, and agent-ready workflows across three hardware tiers (single RTX 3090, 512 GB Mac Studio M5 Ultra, and rented NVIDIA clusters): data and corpus engineering, tokenization, architecture, scaling laws, throughput and memory, debugging, optimization and numerical stability, distributed training, post-training, evaluation, serving, and release (note: AI-generated with human curation; no license file currently listed).
