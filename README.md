@@ -1,6 +1,17 @@
 # Awesome GPU Network
 
-A curated list of papers, libraries, and resources on GPU networking, collective communication, and distributed training fabrics.
+A curated list of papers, libraries, and tools for GPU networking, collective communication, and distributed training fabrics.
+
+## Contents
+
+- [Papers](#papers)
+  - [Collective Communication](#collective-communication)
+  - [Collective Synthesis & Scheduling](#collective-synthesis--scheduling)
+  - [Expert Parallelism & MoE Communication](#expert-parallelism--moe-communication)
+  - [Large-Scale Systems & Training Networks](#large-scale-systems--training-networks)
+  - [Simulation & Testing](#simulation--testing)
+- [Open-Source Communication Libraries](#open-source-communication-libraries)
+- [Benchmarking & Simulation Tools](#benchmarking--simulation-tools)
 
 ## Papers
 
@@ -8,10 +19,35 @@ A curated list of papers, libraries, and resources on GPU networking, collective
 
 - **[Moodist: GPU Collectives as CPU-Driven Compiled Plans](https://arxiv.org/abs/2612.45769)** ([Code](https://github.com/facebookresearch/moodist)) — Vegard Mella, Thu Ngoc Le, Jacob Kahn (FAIR at Meta Superintelligence Labs, Columbia University; Dec 29, 2026). Introduces moodist, a collective communications library using zero-copy CPU-driven orchestration, rail-aligned hierarchical collectives, compiled plans with on-the-fly kernel generation, and a lightweight coroutine runtime. On GB300, it achieves 1.44–1.98× geometric-mean speedups over NCCL's fastest mode per configuration (up to 4.98×) and transfers a 671B-parameter model in 0.5 s (32× faster than PyTorch DTensor).
 
+### Collective Synthesis & Scheduling
+
+- **[TACCL: Guiding Collective Algorithm Synthesis using Communication Sketches](https://www.usenix.org/conference/nsdi23/presentation/shah)** ([Code](https://github.com/microsoft/taccl)) — Aashaka Shah, Vijay Chidambaram, Meghan Cowan, Saeed Maleki, Madan Musuvathi, Todd Mytkowicz, Jacob Nelson, Olli Saarikivi, Rachee Singh (UT Austin, VMware Research, Microsoft Research, Cornell; NSDI 2023). Guides a MILP-based synthesizer with communication sketches to generate topology-aware collective algorithms for multi-node GPU clusters, outperforming NCCL by up to 6.7× on DGX-2 and NDv2 and accelerating end-to-end Transformer-XL and BERT training by 11%–2.3×.
+- **[Synthesizing Optimal Collective Algorithms](https://dl.acm.org/doi/10.1145/3437801.3441620)** (SCCL) — Zixian Cai, Zhengyang Liu, Saeed Maleki, Madan Musuvathi, Todd Mytkowicz, Jacob Nelson, Olli Saarikivi (ANU, University of Utah, Microsoft Research; PPoPP 2021). Formulates collective communication algorithm design as an SMT synthesis problem and lowers synthesized schedules to NVIDIA and AMD GPU backends, competing with hand-optimized collective libraries.
+- **[Blink: Fast and Generic Collectives for Distributed ML](https://arxiv.org/abs/1910.04940)** — Guanhua Wang, Shivaram Venkataraman, Amar Phanishayee, Jorgen Thelin, Nikhil Devanur, Ion Stoica (MLSys 2020). Dynamically generates spanning-tree-based collective communication schedules tailored to heterogeneous GPU link topologies, achieving up to 8× faster model synchronization than NCCL and reducing end-to-end image classification training time by up to 40%.
+
 ### Expert Parallelism & MoE Communication
 
 - **[Balancing and Beyond: Communication-Centric Optimizations in Expert Parallelism](https://doi.org/10.1145/3789240.3829201)** (EPIC) — Jiamin Cao*, Qingxu Li*, Yaozhong Liu*, Jiaqi Gao, Yan Zhang, Shangfeng Shi, Zian Chen, Yizhi Wang, Jun Zhang, Kunling He, Ennan Zhai, Jianbo Dong, Binzhang Fu, Dennis Cai (Alibaba Cloud China; ACM SIGCOMM 2026, August 17–21, 2026, Denver, CO, USA). Presents EPIC, an experience-driven MoE Expert Parallelism (EP) inference system deployed across O(10K) GPUs (including Qwen3-Coder and DeepSeek-R1). Mitigates expert workload imbalance via performance-aware expert migration and runtime expert activation, and optimizes communication with topology-adaptive transport kernels and fine-grained compute–communication overlap, reducing communication time by up to 40% and per-token latency by up to 21%.
 
+### Large-Scale Systems & Training Networks
+
+- **[MegaScale: Scaling Large Language Model Training to More Than 10,000 GPUs](https://www.usenix.org/conference/nsdi24/presentation/jiang-ziheng)** — Ziheng Jiang, Haibin Lin, Yinmin Zhong, et al. (ByteDance, Peking University; NSDI 2024). Reports production design and operational experience for training LLMs past 10,000 GPUs, covering custom network topology, ECMP hash-conflict mitigation, congestion control, retransmit timeout tuning, in-depth observability, and automated fault recovery.
+
 ### Simulation & Testing
 
 - **[SMCCL: Multi-Rank NCCL on a Single GPU](https://arxiv.org/abs/2612.43155)** — Subrata Goswami (arXiv, Dec 27, 2026). Runs NCCL's algorithms, primitives, and protocols unmodified on a single GPU by assigning each rank a set of SMs, replacing init/topology/transport/launch with a host shim, and connecting ranks via buffers in GPU global memory. Supports three execution modes—cooperative kernel, green context per rank, and one process per rank under CUDA MPS—implementing `ncclCommSplit` and unmodified `nccl-tests`.
+
+## Open-Source Communication Libraries
+
+- **[NCCL](https://github.com/NVIDIA/nccl)** — NVIDIA Collective Communications Library providing optimized multi-GPU and multi-node collective primitives for NVIDIA GPUs.
+- **[NVSHMEM](https://github.com/NVIDIA/nvshmem)** — NVIDIA's OpenSHMEM-based parallel programming interface for GPU-initiated one-sided communication, atomics, synchronization, and collectives over symmetric memory.
+- **[RCCL](https://github.com/ROCm/rccl)** ([Docs](https://rocm.docs.amd.com/projects/rccl)) — AMD ROCm Communication Collectives Library optimized for multi-GPU and multi-node AMD GPU collectives over PCIe and xGMI (note: the standalone `ROCm/rccl` repo was archived in Dec 2026 and moved into `ROCm/rocm-systems`).
+- **[DeepEP](https://github.com/deepseek-ai/DeepEP)** — DeepSeek's communication library for MoE expert parallelism (EP), providing high-throughput and low-latency all-to-all dispatch/combine kernels (including FP8 dispatch) and runtime JIT-compiled communication kernels.
+- **[MSCCL++](https://github.com/microsoft/mscclpp)** — Microsoft's GPU-driven communication stack exposing device-initiated, one-sided, zero-copy primitives across CUDA, HIP, C++, and Python, unified channels over NVLink/xGMI and IB/RoCE, and a drop-in NCCL/RCCL shim.
+- **[UCX](https://github.com/openucx/ucx)** — Unified Communication X framework providing low-level, hardware-offloaded communication primitives over InfiniBand, RoCE, TCP, shared memory, CUDA, and ROCm.
+- **[UCC](https://github.com/openucx/ucc)** — Unified Collective Communication API and library built with UCX for scalable HPC, AI/ML, and I/O collectives across transports including UCX/UCP, SHARP, CUDA, NCCL, and RCCL.
+
+## Benchmarking & Simulation Tools
+
+- **[nccl-tests](https://github.com/NVIDIA/nccl-tests)** — Official NVIDIA test and microbenchmark suite for validating correctness and measuring bandwidth/latency of NCCL collective operations.
+- **[ASTRA-sim](https://github.com/astra-sim/astra-sim)** — Open-source end-to-end distributed ML system simulator (ASTRA-sim 2.0) supporting plug-and-play network, compute, and memory backends with MLCommons Chakra execution traces.
