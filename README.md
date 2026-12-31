@@ -1,6 +1,6 @@
-# Awesome GPU Network
+# Awesome ML System and Network
 
-A curated list of papers, libraries, and tools for GPU networking, collective communication, and distributed training fabrics.
+A curated list of papers, libraries, frameworks, and tools for ML systems, GPU networking, collective communication, inference, and distributed training fabrics.
 
 ## Contents
 
@@ -9,8 +9,11 @@ A curated list of papers, libraries, and tools for GPU networking, collective co
   - [Collective Synthesis & Scheduling](#collective-synthesis--scheduling)
   - [Expert Parallelism & MoE Communication](#expert-parallelism--moe-communication)
   - [Large-Scale Systems & Training Networks](#large-scale-systems--training-networks)
+  - [Inference & KV Cache Scheduling](#inference--kv-cache-scheduling)
+  - [GPU Architecture & Numerical Modeling](#gpu-architecture--numerical-modeling)
   - [Simulation & Testing](#simulation--testing)
 - [Open-Source Communication Libraries](#open-source-communication-libraries)
+- [Open-Source Frameworks & Post-Training Systems](#open-source-frameworks--post-training-systems)
 - [Benchmarking & Simulation Tools](#benchmarking--simulation-tools)
 
 ## Papers
@@ -33,6 +36,14 @@ A curated list of papers, libraries, and tools for GPU networking, collective co
 
 - **[MegaScale: Scaling Large Language Model Training to More Than 10,000 GPUs](https://www.usenix.org/conference/nsdi24/presentation/jiang-ziheng)** — Ziheng Jiang, Haibin Lin, Yinmin Zhong, et al. (ByteDance, Peking University; NSDI 2024). Reports production design and operational experience for training LLMs past 10,000 GPUs, covering custom network topology, ECMP hash-conflict mitigation, congestion control, retransmit timeout tuning, in-depth observability, and automated fault recovery.
 
+### Inference & KV Cache Scheduling
+
+- **[Thrashing in the KV Cache: Load Control for Multi-Agent LLM Serving](https://arxiv.org/abs/2612.45137)** (Cardea) — Reza Sajjadinasab, Xiteng Yao, Martin Herbordt (arXiv, Dec 28, 2026). External concurrency admission control for multi-agent LLM inference on unmodified vLLM based on KV cache capacity and each task's KV footprint to prevent preemption/recomputation thrashing. Under bursty arrivals with 2 GiB KV cache vs FCFS, Cardea cuts preemptions by 97%, reduces time inside vLLM per in-flight task by up to 39%, and raises the share of tasks meeting all latency targets by an average of 20.5 percentage points (code not yet released).
+
+### GPU Architecture & Numerical Modeling
+
+- **[Accurate Models of NVIDIA Tensor Cores](https://doi.org/10.1145/3830409)** ([arXiv](https://arxiv.org/abs/2512.07004)) — Faizan A. Khattak, Mantas Mikaitis (University of Leeds; *ACM Trans. Arch. Code Optim.* Vol. 23, No. 3, Article 105, Sep 2026). Bit-accurate software models emulating low- and mixed-precision matrix multipliers in NVIDIA Tensor Cores (including V100, A100, H100, and B200) for numerical accuracy verification and multi-word emulation.
+
 ### Simulation & Testing
 
 - **[SMCCL: Multi-Rank NCCL on a Single GPU](https://arxiv.org/abs/2612.43155)** — Subrata Goswami (arXiv, Dec 27, 2026). Runs NCCL's algorithms, primitives, and protocols unmodified on a single GPU by assigning each rank a set of SMs, replacing init/topology/transport/launch with a host shim, and connecting ranks via buffers in GPU global memory. Supports three execution modes—cooperative kernel, green context per rank, and one process per rank under CUDA MPS—implementing `ncclCommSplit` and unmodified `nccl-tests`.
@@ -46,6 +57,10 @@ A curated list of papers, libraries, and tools for GPU networking, collective co
 - **[MSCCL++](https://github.com/microsoft/mscclpp)** — Microsoft's GPU-driven communication stack exposing device-initiated, one-sided, zero-copy primitives across CUDA, HIP, C++, and Python, unified channels over NVLink/xGMI and IB/RoCE, and a drop-in NCCL/RCCL shim.
 - **[UCX](https://github.com/openucx/ucx)** — Unified Communication X framework providing low-level, hardware-offloaded communication primitives over InfiniBand, RoCE, TCP, shared memory, CUDA, and ROCm.
 - **[UCC](https://github.com/openucx/ucc)** — Unified Collective Communication API and library built with UCX for scalable HPC, AI/ML, and I/O collectives across transports including UCX/UCP, SHARP, CUDA, NCCL, and RCCL.
+
+## Open-Source Frameworks & Post-Training Systems
+
+- **[SkyRL](https://github.com/NovaSky-AI/SkyRL)** ([Docs](https://docs.skyrl.ai/docs)) — UC Berkeley Sky Computing Lab's modular full-stack RL library for LLMs (Apache-2.0), optimized for multi-turn, long-horizon agentic RL. Unifies `skyrl-train`, `skyrl-tx` (Tinker API backend), `skyrl-agent`, and `skyrl-gym`, with native async RL, MoE training/serving support, multi-LoRA training, and Harbor integration.
 
 ## Benchmarking & Simulation Tools
 
