@@ -1,22 +1,23 @@
 # Awesome ML System and Network
 
-A curated list of papers, libraries, frameworks, and tools for ML systems, GPU networking, collective communication, inference, and distributed training fabrics.
+A curated list of papers, libraries, frameworks, and tools for ML systems, GPU networking, collective communication, inference, multi-agent systems, and distributed training fabrics.
 
 ## Contents
 
-- [Papers](#papers)
+- [Papers & Technical Reports](#papers--technical-reports)
   - [Collective Communication](#collective-communication)
   - [Collective Synthesis & Scheduling](#collective-synthesis--scheduling)
   - [Expert Parallelism & MoE Communication](#expert-parallelism--moe-communication)
   - [Large-Scale Systems & Training Networks](#large-scale-systems--training-networks)
   - [Inference & KV Cache Scheduling](#inference--kv-cache-scheduling)
+  - [Multi-Agent Systems](#multi-agent-systems)
   - [GPU Architecture & Numerical Modeling](#gpu-architecture--numerical-modeling)
   - [Simulation & Testing](#simulation--testing)
 - [Open-Source Communication Libraries](#open-source-communication-libraries)
 - [Open-Source Frameworks & Post-Training Systems](#open-source-frameworks--post-training-systems)
 - [Benchmarking & Simulation Tools](#benchmarking--simulation-tools)
 
-## Papers
+## Papers & Technical Reports
 
 ### Collective Communication
 
@@ -39,6 +40,10 @@ A curated list of papers, libraries, frameworks, and tools for ML systems, GPU n
 ### Inference & KV Cache Scheduling
 
 - **[Thrashing in the KV Cache: Load Control for Multi-Agent LLM Serving](https://arxiv.org/abs/2612.45137)** (Cardea) — Reza Sajjadinasab, Xiteng Yao, Martin Herbordt (arXiv, Dec 28, 2026). External concurrency admission control for multi-agent LLM inference on unmodified vLLM based on KV cache capacity and each task's KV footprint to prevent preemption/recomputation thrashing. Under bursty arrivals with 2 GiB KV cache vs FCFS, Cardea cuts preemptions by 97%, reduces time inside vLLM per in-flight task by up to 39%, and raises the share of tasks meeting all latency targets by an average of 20.5 percentage points (code not yet released).
+
+### Multi-Agent Systems
+
+- **[Studying Swarm Architectures](https://www.letta.com/blog/studying-swarm-architectures/)** ([Letta Code](https://github.com/letta-ai/letta-code) · [CN Analysis](https://x.com/gmine_real/status/2138231320316936214)) — Letta (Dec 29, 2026). Compares three multi-agent orchestration architectures—Message Board (SwarmChat), Metaharness (DeepSeek SuperAgent), and Dynamic Workflows (Letta Code)—across Claude Opus 5.5, GPT-6.3 Astra, and Gemini 4 Neon on 6-hour vLLM decoding optimization (8× B300) and FrontierMemory v1.2 offline memory distillation. Direct peer-to-peer coordination (Message Board) achieved the highest mean vLLM speedups across all three models (up to +42.3% with Opus 5.5 vs +32.8% for Dynamic Workflows and +12.6% for Metaharness), while Dynamic Workflows cut optimization cost by ~40–50% vs Message Board.
 
 ### GPU Architecture & Numerical Modeling
 
