@@ -1,6 +1,6 @@
-# Awesome ML System and Network
+# ML Theory, System, and Network
 
-A curated list of papers, libraries, frameworks, and tools for ML systems, GPU networking, collective communication, inference, multi-agent systems, and distributed training fabrics.
+A curated list of papers, textbooks, libraries, frameworks, and tools for ML theory, ML systems, GPU networking, collective communication, inference, multi-agent systems, and distributed training fabrics.
 
 ## Contents
 
